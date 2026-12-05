@@ -3,125 +3,94 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PERSIAN TREND</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0c0c12;color:#fff;font-family:Tahoma,Arial}
-header{background:#171720;padding:22px;text-align:center;border-bottom:2px solid #d5ad52}
-.logo{font-size:27px;color:#eac15d;font-weight:bold}
-header p{color:#aaa;font-size:13px}
-nav{display:flex;justify-content:center;gap:25px;padding:17px;background:#20202a;flex-wrap:wrap}
-nav a{color:white;text-decoration:none}
-nav a:hover{color:#eac15d}
-.hero{text-align:center;padding:55px 15px;background:linear-gradient(130deg,#292039,#11111a)}
-.hero h1{color:#eac15d;font-size:26px}
-.hero p{color:#ccc;line-height:2}
-input{width:90%;max-width:450px;padding:14px;border-radius:10px;border:1px solid #555;background:#252530;color:white;margin-top:15px}
-section{padding:25px 16px}
-h2{color:#eac15d;font-size:20px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.card{background:#1c1c26;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:15px}
-.poster{height:190px;display:flex;align-items:center;justify-content:center;font-size:55px;background:linear-gradient(140deg,#49354f,#171724)}
-.card h3{font-size:15px}
-.card p{font-size:12px;color:#aaa}
-.card button{background:#d8ad50;border:0;padding:9px 17px;border-radius:7px}
-footer{text-align:center;background:#171720;padding:25px;color:#aaa;font-size:12px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+body{margin:0;background:#101018;color:white;font-family:Arial,sans-serif}
+header{background:#191923;padding:22px;text-align:center;border-bottom:2px solid #e50914}
+h1{color:#e50914;margin:0}
+nav{text-align:center;padding:15px}
+nav a{color:white;text-decoration:none;margin:12px}
+.container{padding:18px;max-width:1000px;margin:auto}
+h2{border-right:4px solid #e50914;padding-right:10px}
+input,button{padding:12px;border-radius:7px;border:0;margin:5px;max-width:100%}
+input{background:#252532;color:white;width:100%}
+button{background:#e50914;color:white;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:15px}
+.card{background:#20202b;border-radius:10px;overflow:hidden;padding-bottom:12px}
+.card img{width:100%;height:210px;object-fit:cover}
+.card h3,.card p{padding:0 10px}
+.card a{color:white;background:#e50914;padding:8px 15px;text-decoration:none;border-radius:6px;margin:10px;display:inline-block}
+#admin{background:#191923;padding:15px;border-radius:10px;margin-top:30px}
+footer{text-align:center;padding:25px;color:#aaa}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">PERSIAN TREND 🎬</div>
+<h1>PERSIAN TREND</h1>
 <p>دنیای فیلم و سریال</p>
 </header>
-
 <nav>
 <a href="#">خانه</a>
 <a href="#movies">فیلم‌ها</a>
-<a href="#series">سریال‌ها</a>
-<a href="#about">درباره ما</a>
+<a href="#admin">مدیریت</a>
 </nav>
+<div class="container">
+<h2>فیلم‌ها و سریال‌ها</h2>
+<div class="grid" id="movies"></div>
 
-<div class="hero">
-<h1>به دنیای سینما خوش آمدید</h1>
-<p>جدیدترین فیلم‌ها و سریال‌ها را کشف کن</p>
-<input id="search" placeholder="جستجوی فیلم و سریال...">
-</div>
-
-<section id="movies">
-<h2>🍿 فیلم‌های پیشنهادی</h2>
-<div class="grid" id="movieList">
-
-<div class="card">
-<div class="poster">🚀</div>
-<h3>سفر به فضا</h3>
-<p>علمی تخیلی</p>
-<button>مشاهده جزئیات</button>
-</div>
-
-<div class="card">
-<div class="poster">🦁</div>
-<h3>قلمرو حیوانات</h3>
-<p>ماجراجویی</p>
-<button>مشاهده جزئیات</button>
-</div>
-
-<div class="card">
-<div class="poster">🏰</div>
-<h3>دنیای اسرارآمیز</h3>
-<p>فانتزی</p>
-<button>مشاهده جزئیات</button>
-</div>
-
-<div class="card">
-<div class="poster">🌌</div>
-<h3>فراتر از ستاره‌ها</h3>
-<p>علمی تخیلی</p>
-<button>مشاهده جزئیات</button>
-</div>
-
-</div>
-</section>
-
-<section id="series">
-<h2>📺 سریال‌های پیشنهادی</h2>
-<div class="grid">
-<div class="card">
-<div class="poster">🕵️</div>
-<h3>راز پنهان</h3>
-<p>معمایی</p>
-</div>
-<div class="card">
-<div class="poster">👑</div>
-<h3>پادشاهی</h3>
-<p>تاریخی</p>
+<div id="admin">
+<h2>مدیریت سایت</h2>
+<input id="password" type="password" placeholder="رمز مدیر">
+<button onclick="login()">ورود</button>
+<div id="panel" hidden>
+<input id="title" placeholder="نام فیلم">
+<input id="poster" placeholder="لینک تصویر پوستر">
+<input id="video" placeholder="لینک ویدئوی مجاز">
+<input id="description" placeholder="توضیحات فیلم">
+<button onclick="addMovie()">افزودن فیلم</button>
 </div>
 </div>
-</section>
-
-<section id="about">
-<h2>درباره ما</h2>
-<p style="color:#aaa;line-height:2">
-PERSIAN TREND یک سایت برای معرفی فیلم‌ها و سریال‌های جذاب است.
-</p>
-</section>
-
-<footer>
-PERSIAN TREND © 2026
-<p>دنیای سرگرمی و سینما ❤️</p>
-</footer>
-
+</div>
+<footer>PERSIAN TREND © 2026</footer>
 <script>
-document.getElementById('search').addEventListener('input',function(){
-let q=this.value.toLowerCase();
-document.querySelectorAll('.card').forEach(card=>{
-card.style.display=card.innerText.toLowerCase().includes(q)?'block':'none';
-});
-});
-</script>
+const ADMIN_PASSWORD = "CHANGE_THIS_PASSWORD";
+let movies = JSON.parse(localStorage.getItem("movies") || "[]");
 
+function render(){
+document.getElementById("movies").innerHTML=movies.map(m=>`
+<div class="card">
+<img src="${escapeHTML(m.poster)}" alt="">
+<h3>${escapeHTML(m.title)}</h3>
+<p>${escapeHTML(m.description)}</p>
+<a href="${safeURL(m.video)}" target="_blank" rel="noopener">تماشای فیلم</a>
+</div>`).join("");
+}
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function safeURL(s){
+try{let u=new URL(s);return ["https:","http:"].includes(u.protocol)?u.href:"#"}catch{return "#"}
+}
+function login(){
+if(document.getElementById("password").value===ADMIN_PASSWORD){
+document.getElementById("panel").hidden=false;
+}else{alert("رمز اشتباه است")}
+}
+function addMovie(){
+let title=document.getElementById("title").value.trim();
+let poster=document.getElementById("poster").value.trim();
+let video=document.getElementById("video").value.trim();
+let description=document.getElementById("description").value.trim();
+if(!title||!video){alert("نام و لینک فیلم لازم است");return}
+if(!/^https?:\/\//i.test(video)){alert("لینک معتبر وارد کن");return}
+movies.push({title,poster,video,description});
+localStorage.setItem("movies",JSON.stringify(movies));
+render();
+alert("فیلم اضافه شد");
+}
+render();
+</script>
 </body>
 </html>
-
